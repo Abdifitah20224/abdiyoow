@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style files/style.css">
+    <link rel="stylesheet" href="../style files/about.css">
+    <link rel="icon" href="../assets/chef-hat.png" type="image/png">
+    <title>About Us - mugadisho Restaurant</title>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="../assets/chef-hat.png" alt="mugadisho Restaurant Logo">
+            <h1>mugadisho Restaurant</h1>
+        </a>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#menu">Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="login.html" id="adminLink">Admin Login</a>
+            <button id="theme-toggle" class="theme-btn">🌙</button>
+        </div>
+    </div>
+
+    <section class="about-section">
+    <h1>About Our Team</h1>
+    <p>Meet the developers who worked on the mugadisho Restaurant project.</p>
+
+    <button id="loadTeamBtn">View Our Team</button>
+
+    <div id="teamContainer" class="team-container"></div>
+  </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="../assets/chef-hat.png" alt="mugadisho Restaurant Logo">
+                    <h2>mugadisho Restaurant</h2>
+                </div>
+                <p>Experience authentic Somali cuisine in the heart of Minnesota.</p>
+            </div>
+            <div class="footer-nav">
+                <h3> Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="index.html#menu">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="login.html">Admin Login</a>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><img src="../assets/fac.png" alt="Facebook"></a>
+                    <a href="#"><img src="../assets/ins.png" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 mugadisho Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="../components/index.js"></script>
+  <script>
+    const teamMembers = [
+{ username : "amiin5377-amo",
+  role: "Handled the responsive site"
+},
+{
+    username: "masud-mo",
+role: "worked header herosection, footer and api calls"
+},
+{
+    username: "Abdifitah20224",
+    role: "developed contact section"
+},
+{username: "salah123947",
+role: "developed our menu section"
+}
+
+    ];
+    const TeamContainer = document.querySelector("#teamContainer")
+    const LoadTeamBtn = document.querySelector("#loadTeamBtn")
+    LoadTeamBtn.addEventListener("click",  () => {
+TeamContainer.innerHTML = "";
+teamMembers.forEach(member => fetchGithub(member));
+    });
+    function fetchGithub(member) {
+         fetch(`https://api.github.com/users/${member.username}`)
+    .then(response => response.json())
+    .then(data => {
+      const card = document.createElement("div");
+      card.classList.add("team-card");
+card.innerHTML = `
+        <img src="${data.avatar_url}" alt="${data.login}">
+        <h3>${data.name || data.login}</h3>
+        <p class="role">${member.role}</p>
+        <p class="bio">${data.bio || "mugadisho Restaurant Project Contributor"}</p>
+        <a href="${data.html_url}" target="_blank">View GitHub</a>
+      `;
+
+      teamContainer.appendChild(card);
+    })
+    .catch(error => console.error(error));
+    }
+  </script>
+</body>
+
+</html>
